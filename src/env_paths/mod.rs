@@ -18,6 +18,9 @@ pub const JAVA_HOME:                    &str = "JAVA_HOME";
 pub const JAVA_SOURCE_VERSION:          &str = "JAVA_SOURCE_VERSION";
 pub const JAVA_TARGET_VERSION:          &str = "JAVA_TARGET_VERSION";
 
+pub(crate) const JAVA_BIN: &str = if cfg!(windows) { "java.exe" } else { "java" };
+pub(crate) const JAVAC_BIN: &str = if cfg!(windows) { "javac.exe" } else { "javac" };
+
 /// An extension trait for checking if a path exists.
 pub trait PathExt {
     fn path_if_exists(self) -> Option<Self> where Self: Sized;
@@ -176,7 +179,7 @@ fn find_latest_version(base: impl AsRef<Path>, arg: impl AsRef<Path>) -> Option<
 pub fn java() -> Option<PathBuf> {
     java_home().and_then(|jh| jh
         .join("bin")
-        .join("java")
+        .join(JAVA_BIN)
         .path_if_exists()
     )
 }
@@ -185,7 +188,7 @@ pub fn java() -> Option<PathBuf> {
 pub fn javac() -> Option<PathBuf> {
     java_home().and_then(|jh| jh
         .join("bin")
-        .join("javac")
+        .join(JAVAC_BIN)
         .path_if_exists()
     )
 }
@@ -215,7 +218,7 @@ pub fn java_target_version() -> Option<u32> {
 
 /// Returns the major version number of the `javac` compiler.
 pub fn check_javac_version(java_home: impl AsRef<Path>) -> std::io::Result<u32> {
-    let javac = java_home.as_ref().join("bin").join("javac");
+    let javac = java_home.as_ref().join("bin").join(JAVAC_BIN);
     let output = std::process::Command::new(&javac)
         .arg("-version")
         .output()

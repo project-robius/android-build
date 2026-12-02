@@ -59,7 +59,7 @@ impl JavaRun {
                 "JAVA_HOME not provided, and could not be auto-discovered."
             ))?;
 
-        let mut cmd = Command::new(java_home.join("bin").join("java"));
+        let mut cmd = Command::new(java_home.join("bin").join(env_paths::JAVA_BIN));
 
         if self.enable_preview_features {
             cmd.arg("--enable-preview");
