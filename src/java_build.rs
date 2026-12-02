@@ -136,7 +136,7 @@ impl JavaBuild {
                 "JAVA_HOME not provided, and could not be auto-discovered."
             ))?;
         
-        let mut cmd = Command::new(java_home.join("bin").join("javac"));
+        let mut cmd = Command::new(java_home.join("bin").join(env_paths::JAVAC_BIN));
         if let Some(d) = self.debug_info.as_ref() {
             d.add_as_args_to(&mut cmd);
         }
